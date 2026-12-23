@@ -1,868 +1,460 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Varshitha Vadla - B.Tech AIML Student">
-    <meta name="author" content="Varshitha Vadla">
-
-    <title>Varshitha Vadla | My Portfolio</title>
-
-    <style>
-
-        /* GENERAL STYLING */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #fff8e9;
-            color: #3d3030;
-            line-height: 1.7;
-        }
-
-        /* HEADER */
-
-        header {
-            background: linear-gradient(135deg, #800020, #a51c30);
-            color: white;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            box-shadow: 0 4px 15px rgba(128, 0, 32, 0.2);
-        }
-
-        header h1 {
-            font-size: 32px;
-            font-family: Georgia, serif;
-        }
-
-        header h1 span {
-            color: #ffb6c1;
-        }
-
-        header p {
-            font-size: 14px;
-            color: #ffe4e8;
-        }
-
-        /* NAVIGATION */
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffd1dc;
-            transform: translateY(-2px);
-        }
-
-        /* HERO SECTION */
-
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            padding: 75px 9%;
-            background: linear-gradient(120deg, #fff4d6, #ffe4e1);
-            min-height: 480px;
-        }
-
-        .hero-content {
-            flex: 1;
-        }
-
-        .welcome {
-            color: #a51c30;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 {
-            font-size: 46px;
-            color: #800020;
-            font-family: Georgia, serif;
-            line-height: 1.3;
-            margin-bottom: 12px;
-        }
-
-        .hero h1 span {
-            color: #c21835;
-        }
-
-        .hero h2 {
-            color: #a51c30;
-            font-size: 22px;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            margin-bottom: 15px;
-            max-width: 600px;
-        }
-
-        .hero-image {
-            flex: 0 0 300px;
-            text-align: center;
-        }
-
-        .hero-image img {
-            width: 280px;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 7px solid white;
-            outline: 3px solid #a51c30;
-            box-shadow: 0 8px 25px rgba(128, 0, 32, 0.2);
-        }
-
-        /* BUTTONS */
-
-        .btn {
-            display: inline-block;
-            background: #a51c30;
-            color: white;
-            padding: 11px 22px;
-            border-radius: 25px;
-            text-decoration: none;
-            margin: 10px 8px 0 0;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #800020;
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #a51c30;
-            color: #a51c30;
-        }
-
-        .btn-outline:hover {
-            background: #a51c30;
-            color: white;
-        }
-
-        /* MAIN CONTENT */
-
-        main {
-            max-width: 1150px;
-            margin: auto;
-            padding: 30px 20px;
-        }
-
-        section {
-            background: white;
-            padding: 35px;
-            margin: 25px 0;
-            border-radius: 18px;
-            box-shadow: 0 5px 18px rgba(128, 0, 32, 0.07);
-        }
-
-        /* SECTION HEADINGS */
-
-        .section-title {
-            color: #a51c30;
-            font-family: Georgia, serif;
-            font-size: 30px;
-            border-bottom: 2px solid #f5c6cb;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-
-        .subtitle {
-            color: #806c6c;
-            margin-bottom: 20px;
-        }
-
-        h3 {
-            color: #8b1e35;
-            margin-bottom: 12px;
-        }
-
-        h4 {
-            color: #b2223c;
-            margin: 12px 0;
-        }
-
-        /* ABOUT SECTION */
-
-        .about-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            align-items: center;
-        }
-
-        .about-text p {
-            margin-bottom: 12px;
-        }
-
-        .personal-info {
-            background: #fff0f2;
-            padding: 22px;
-            border-radius: 14px;
-            border-left: 5px solid #c21835;
-        }
-
-        .personal-info ul {
-            list-style: none;
-        }
-
-        .personal-info li {
-            margin: 9px 0;
-        }
-
-        /* EDUCATION */
-
-        .education-card {
-            background: linear-gradient(120deg, #fff1e6, #ffe4e8);
-            padding: 25px;
-            border-radius: 14px;
-            border-left: 5px solid #a51c30;
-        }
-
-        .education-card h3 {
-            font-size: 21px;
-        }
-
-        /* SKILLS SECTION */
-
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .skill-card {
-            background: #fff0f2;
-            padding: 22px;
-            border-radius: 14px;
-            transition: 0.3s;
-        }
-
-        .skill-card:nth-child(2) {
-            background: #fff4df;
-        }
-
-        .skill-card:nth-child(3) {
-            background: #fce8ec;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.1);
-        }
-
-        .skill-card ul {
-            padding-left: 20px;
-        }
-
-        .skill-card li {
-            margin: 8px 0;
-        }
-
-        /* PROJECTS */
-
-        .project-card {
-            background: linear-gradient(120deg, #fff7e8, #ffe9e9);
-            border-radius: 14px;
-            padding: 25px;
-            border-left: 5px solid #c21835;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.12);
-        }
-
-        .tech-tag {
-            display: inline-block;
-            background: #f8cbd2;
-            color: #800020;
-            padding: 5px 13px;
-            border-radius: 20px;
-            margin: 5px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        /* LEARNING JOURNEY */
-
-        .journey-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .journey-card {
-            background: #f8eaff;
-            padding: 22px;
-            border-radius: 14px;
-            border-bottom: 4px solid #a51c30;
-        }
-
-        .journey-card:nth-child(2) {
-            background: #fff3dd;
-        }
-
-        .journey-card:nth-child(3) {
-            background: #ffe9eb;
-        }
-
-        /* CONTACT SECTION */
-
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .contact-info {
-            background: #fff0f2;
-            padding: 22px;
-            border-radius: 14px;
-        }
-
-        address {
-            font-style: normal;
-        }
-
-        .contact-info a {
-            color: #a51c30;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: linear-gradient(135deg, #800020, #a51c30);
-            color: white;
-            text-align: center;
-            padding: 35px 15px;
-        }
-
-        footer h2 {
-            color: #ffd1dc;
-            font-family: Georgia, serif;
-            margin-bottom: 10px;
-        }
-
-        footer p {
-            margin: 8px 0;
-        }
-
-        footer a {
-            display: inline-block;
-            color: #800020;
-            background: #ffd1dc;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            margin-top: 12px;
-            font-weight: bold;
-        }
-
-        footer a:hover {
-            background: white;
-        }
-
-        .copyright {
-            background: #fff0d8;
-            color: #4a3030;
-            text-align: center;
-            padding: 15px;
-            font-size: 14px;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 800px) {
-
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 45px 20px;
-            }
-
-            .hero h1 {
-                font-size: 35px;
-            }
-
-            .hero-image {
-                flex: auto;
-            }
-
-            .about-container,
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-container,
-            .journey-container {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 550px) {
-
-            nav {
-                justify-content: center;
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 13px;
-            }
-
-            main {
-                padding: 12px;
-            }
-
-            section {
-                padding: 22px 18px;
-            }
-
-            .section-title {
-                font-size: 25px;
-            }
-
-            .skills-container,
-            .journey-container {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-image img {
-                width: 210px;
-                height: 210px;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-
-            .hero h2 {
-                font-size: 19px;
-            }
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <!-- HEADER AND NAVIGATION -->
-
-    <header id="home">
-
-        <div>
-            <h1>Varshitha<span>.</span></h1>
-            <p>B.Tech Student | Aspiring Software Developer</p>
-        </div>
-
-        <nav aria-label="Main Navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#journey">Journey</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </header>
-
-    <!-- HERO SECTION -->
-
-    <div class="hero">
-
-        <div class="hero-content">
-
-            <p class="welcome">
-                ✨ WELCOME TO MY PORTFOLIO ✨
-            </p>
-
-            <h1>
-                Hi, I'm <span>Varshitha Vadla</span>
-            </h1>
-
-            <h2>B.Tech Student | AIML Enthusiast</h2>
-
-            <p>
-                I'm a B.Tech student interested in learning
-                new technologies, programming and developing
-                my technical knowledge.
-            </p>
-
-            <p>
-                My ambition is to become a successful software
-                developer and build a bright career in technology.
-            </p>
-
-            <a href="#projects" class="btn">
-                Explore My Projects →
-            </a>
-
-            <a href="#contact" class="btn btn-outline">
-                Get In Touch →
-            </a>
-
-        </div>
-
-        <div class="hero-image">
-
-            <img src="profile.jpg"
-                 alt="Varshitha Vadla Profile Photo">
-
-        </div>
-
-    </div>
-
-    <main>
-
-        <!-- ABOUT SECTION -->
-
-        <section id="about">
-
-            <h2 class="section-title">About Me</h2>
-
-            <p class="subtitle">
-                A little introduction about myself.
-            </p>
-
-            <div class="about-container">
-
-                <div class="about-text">
-
-                    <h3>Student | Technology Enthusiast</h3>
-
-                    <p>
-                        I'm Varshitha Vadla, currently pursuing
-                        Bachelor of Technology (B.Tech).
-                        I am interested in programming, learning
-                        new technologies and improving my skills.
-                    </p>
-
-                    <p>
-                        I enjoy exploring new ideas, developing
-                        creative thinking and learning new things.
-                    </p>
-
-                    <p>
-                        My goal is to continuously improve myself
-                        and achieve success in my professional career.
-                    </p>
-
-                </div>
-
-                <div class="personal-info">
-
-                    <h3>Personal Information</h3>
-
-                    <ul>
-                        <li><strong>Name:</strong> Varshitha Vadla</li>
-                        <li><strong>Education:</strong> B.Tech</li>
-                        <li><strong>Current Year:</strong> 2nd Year</li>
-                        <li><strong>College:</strong> St. Mary's Group of Institutions, Hyderabad</li>
-                        <li><strong>Career Goal:</strong> Software Developer</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- EDUCATION SECTION -->
-
-        <section id="education">
-
-            <h2 class="section-title">My Education</h2>
-
-            <p class="subtitle">
-                My academic journey.
-            </p>
-
-            <div class="education-card">
-
-                <h3>Bachelor of Technology (B.Tech)</h3>
-
-                <p>
-                    <strong>
-                        St. Mary's Group of Institutions, Hyderabad
-                    </strong>
-                </p>
-
-                <p>
-                    Artificial Intelligence and Machine Learning
-                </p>
-
-                <p>
-                    Currently Pursuing 2nd Year
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- SKILLS SECTION -->
-
-        <section id="skills">
-
-            <h2 class="section-title">My Skills</h2>
-
-            <p class="subtitle">
-                My interests and technical learning.
-            </p>
-
-            <div class="skills-container">
-
-                <div class="skill-card">
-
-                    <h3>💻 Technical Skills</h3>
-
-                    <ul>
-                        <li>HTML</li>
-                        <li>C Programming</li>
-                        <li>Python - Learning</li>
-                        <li>Java - Learning</li>
-                    </ul>
-
-                </div>
-
-                <div class="skill-card">
-
-                    <h3>💡 Areas of Interest</h3>
-
-                    <ul>
-                        <li>Artificial Intelligence</li>
-                        <li>Machine Learning</li>
-                        <li>Web Development</li>
-                        <li>Programming</li>
-                    </ul>
-
-                </div>
-
-                <div class="skill-card">
-
-                    <h3>🎨 Personal Interests</h3>
-
-                    <ul>
-                        <li>Painting</li>
-                        <li>Drawing</li>
-                        <li>Listening to Music</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- PROJECTS SECTION -->
-
-        <section id="projects">
-
-            <h2 class="section-title">My Projects</h2>
-
-            <p class="subtitle">
-                My learning and practical work.
-            </p>
-
-            <div class="project-card">
-
-                <h3>01. Personal Portfolio Website</h3>
-
-                <p>
-                    A personal website created using HTML and CSS
-                    to introduce myself, display my education,
-                    skills and interests.
-                </p>
-
-                <h4>Technologies Used</h4>
-
-                <span class="tech-tag">HTML5</span>
-                <span class="tech-tag">CSS3</span>
-
-                <p style="margin-top: 15px;">
-                    <strong>Status:</strong>
-                    Learning / Developing
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- LEARNING JOURNEY -->
-
-        <section id="journey">
-
-            <h2 class="section-title">My Learning Journey</h2>
-
-            <p class="subtitle">
-                Learning something new every day.
-            </p>
-
-            <div class="journey-container">
-
-                <div class="journey-card">
-
-                    <h3>💻 Programming</h3>
-
-                    <p>
-                        Improving my programming knowledge
-                        and logical thinking.
-                    </p>
-
-                </div>
-
-                <div class="journey-card">
-
-                    <h3>🌐 Web Development</h3>
-
-                    <p>
-                        Learning HTML and exploring how
-                        websites are created.
-                    </p>
-
-                </div>
-
-                <div class="journey-card">
-
-                    <h3>🤖 Artificial Intelligence</h3>
-
-                    <p>
-                        Exploring Artificial Intelligence
-                        and Machine Learning concepts.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CONTACT SECTION -->
-
-        <section id="contact">
-
-            <h2 class="section-title">Let's Connect</h2>
-
-            <p class="subtitle">
-                Feel free to contact me for learning
-                opportunities and professional connections.
-            </p>
-
-            <div class="contact-container">
-
-                <div class="contact-info">
-
-                    <h3>Contact Information</h3>
-
-                    <address>
-
-                        <p>
-                            <strong>Name:</strong>
-                            Varshitha Vadla
-                        </p>
-
-                        <p>
-                            <strong>Email:</strong>
-                            <a href="mailto:varshithavadla96@gmail.com">
-                                varshithavadla96@gmail.com
-                            </a>
-                        </p>
-
-                    </address>
-
-                </div>
-
-                <div>
-
-                    <h3>Send Me an Email</h3>
-
-                    <p>
-                        Interested in connecting?
-                        Feel free to send me an email.
-                    </p>
-
-                    <a href="mailto:varshithavadla96@gmail.com"
-                       class="btn">
-                        Contact Me Through Email →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <h2>Varshitha Vadla</h2>
-
-        <p>B.Tech Student | AIML Enthusiast</p>
-
-        <p>
-            Learning New Things. Building Skills.
-            Creating My Future.
-        </p>
-
-        <a href="#home">Back to Top ↑</a>
-
-    </footer>
-
-    <div class="copyright">
-
-        <p>
-            &copy; 2026 Varshitha Vadla.
-            All Rights Reserved.
-        </p>
-
-    </div>
-
-</body>
-
-</html>
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff8e9;
+    color: #3d3030;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #800020, #a51c30);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(128, 0, 32, 0.2);
+}
+
+header h1 {
+    font-size: 32px;
+    font-family: Georgia, serif;
+}
+
+header h1 span {
+    color: #ffb6c1;
+}
+
+header p {
+    font-size: 14px;
+    color: #ffe4e8;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd1dc;
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 75px 9%;
+    background: linear-gradient(120deg, #fff4d6, #ffe4e1);
+    min-height: 480px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.welcome {
+    color: #a51c30;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    color: #800020;
+    font-family: Georgia, serif;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #c21835;
+}
+
+.hero h2 {
+    color: #a51c30;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    margin-bottom: 15px;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex: 0 0 300px;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 7px solid white;
+    outline: 3px solid #a51c30;
+    box-shadow: 0 8px 25px rgba(128, 0, 32, 0.2);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    background: #a51c30;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin: 10px 8px 0 0;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #800020;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #a51c30;
+    color: #a51c30;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    background: white;
+    padding: 35px;
+    margin: 25px 0;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(128, 0, 32, 0.07);
+}
+
+/* HEADINGS */
+
+.section-title {
+    color: #a51c30;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    border-bottom: 2px solid #f5c6cb;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #806c6c;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #8b1e35;
+    margin-bottom: 12px;
+}
+
+h4 {
+    color: #b2223c;
+    margin: 12px 0;
+}
+
+/* ABOUT SECTION */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.about-text p {
+    margin-bottom: 12px;
+}
+
+.personal-info {
+    background: #fff0f2;
+    padding: 22px;
+    border-radius: 14px;
+    border-left: 5px solid #c21835;
+}
+
+.personal-info ul {
+    list-style: none;
+}
+
+.personal-info li {
+    margin: 9px 0;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: linear-gradient(120deg, #fff1e6, #ffe4e8);
+    padding: 25px;
+    border-radius: 14px;
+    border-left: 5px solid #a51c30;
+}
+
+.education-card h3 {
+    font-size: 21px;
+}
+
+/* SKILLS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    background: #fff0f2;
+    padding: 22px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.skill-card:nth-child(2) {
+    background: #fff4df;
+}
+
+.skill-card:nth-child(3) {
+    background: #fce8ec;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(128, 0, 32, 0.1);
+}
+
+.skill-card ul {
+    padding-left: 20px;
+}
+
+.skill-card li {
+    margin: 8px 0;
+}
+
+/* PROJECTS */
+
+.project-card {
+    background: linear-gradient(120deg, #fff7e8, #ffe9e9);
+    border-radius: 14px;
+    padding: 25px;
+    border-left: 5px solid #c21835;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(128, 0, 32, 0.12);
+}
+
+.tech-tag {
+    display: inline-block;
+    background: #f8cbd2;
+    color: #800020;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* LEARNING JOURNEY */
+
+.journey-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.journey-card {
+    background: #f8eaff;
+    padding: 22px;
+    border-radius: 14px;
+    border-bottom: 4px solid #a51c30;
+}
+
+.journey-card:nth-child(2) {
+    background: #fff3dd;
+}
+
+.journey-card:nth-child(3) {
+    background: #ffe9eb;
+}
+
+/* CONTACT */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.contact-info {
+    background: #fff0f2;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+address {
+    font-style: normal;
+}
+
+.contact-info a {
+    color: #a51c30;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(135deg, #800020, #a51c30);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: #ffd1dc;
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer a {
+    display: inline-block;
+    color: #800020;
+    background: #ffd1dc;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+footer a:hover {
+    background: white;
+}
+
+.copyright {
+    background: #fff0d8;
+    color: #4a3030;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .about-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container,
+    .journey-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 22px 18px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .skills-container,
+    .journey-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        width: 210px;
+        height: 210px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+}
